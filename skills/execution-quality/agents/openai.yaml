@@ -1,0 +1,4 @@
+interface:
+  display_name: "Execution Quality"
+  short_description: "Run disciplined Codex implementation workflows."
+  default_prompt: "Use $execution-quality to complete this coding task with evidence-backed verification."

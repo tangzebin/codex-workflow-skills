@@ -1,0 +1,19 @@
+# Contributing
+
+## Setup
+
+```bash
+<install-command>
+```
+
+## Verification
+
+```bash
+<test-command>
+```
+
+## Pull Requests
+
+- Keep changes focused.
+- Include verification evidence.
+- Update docs when behavior changes.

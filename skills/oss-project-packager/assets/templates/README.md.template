@@ -1,0 +1,33 @@
+# <Project Name>
+
+<One-sentence purpose.>
+
+## Who It Is For
+
+<Primary users.>
+
+## Quick Start
+
+```bash
+<install-or-run-command>
+```
+
+## Usage
+
+```bash
+<minimal-example>
+```
+
+## Development
+
+```bash
+<test-command>
+```
+
+## Project Status
+
+<Current maturity and known limitations.>
+
+## License
+
+<License name or "License not selected yet".>

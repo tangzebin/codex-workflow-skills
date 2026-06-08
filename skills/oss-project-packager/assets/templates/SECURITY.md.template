@@ -1,0 +1,12 @@
+# Security Policy
+
+## Reporting a Vulnerability
+
+Please report suspected vulnerabilities privately to <security-contact>.
+
+Include:
+
+- Affected version or commit.
+- Reproduction steps.
+- Impact.
+- Suggested mitigation if known.

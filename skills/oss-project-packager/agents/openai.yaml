@@ -1,0 +1,4 @@
+interface:
+  display_name: "OSS Project Packager"
+  short_description: "Prepare projects for polished GitHub release."
+  default_prompt: "Use $oss-project-packager to prepare this repository for open-source publication."

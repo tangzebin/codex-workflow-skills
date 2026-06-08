@@ -1,0 +1,29 @@
+# Release Checklist
+
+Use this before publishing to GitHub.
+
+## Repository
+
+- [ ] `README.md` explains purpose, skills, install, validation, and license.
+- [ ] `LICENSE` exists and matches README.
+- [ ] `.gitignore` excludes generated files only.
+- [ ] Ignored/generated files such as `__pycache__/` are removed before creating archives.
+- [ ] Tests pass.
+- [ ] `scripts/validate_all.py` passes.
+- [ ] GitHub Actions validation is enabled.
+
+## Skills
+
+- [ ] Each skill has `SKILL.md` with `name` and scoped `description`.
+- [ ] Each `agents/openai.yaml` default prompt mentions `$skill-name`.
+- [ ] References are linked from `SKILL.md`.
+- [ ] Scripts use only necessary dependencies.
+- [ ] Assets are templates or files meant to be copied into output.
+
+## Publishing
+
+- [ ] Create a GitHub repository.
+- [ ] Push `main`.
+- [ ] Add topics such as `codex`, `agent-skills`, `ai-workflows`, `developer-tools`.
+- [ ] Create an initial release tag after validation.
+- [ ] Include install and validation commands in release notes.

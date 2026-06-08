@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Forge Evaluator"
+  short_description: "Evaluate Codex skills before publishing."
+  default_prompt: "Use $skill-forge-evaluator to review this Codex skill for trigger quality and practical usefulness."

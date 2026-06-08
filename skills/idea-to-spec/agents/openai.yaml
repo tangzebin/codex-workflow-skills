@@ -1,0 +1,4 @@
+interface:
+  display_name: "Idea to Spec"
+  short_description: "Turn rough ideas into Codex-ready specs."
+  default_prompt: "Use $idea-to-spec to turn this rough idea into an implementation-ready spec."

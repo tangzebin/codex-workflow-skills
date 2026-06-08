@@ -1,0 +1,33 @@
+# <Project Or Feature> Spec
+
+## Problem
+
+<Who has what problem, and why it matters.>
+
+## Goals
+
+- <Observable outcome.>
+
+## Non-Goals
+
+- <Explicitly excluded work.>
+
+## Requirements
+
+- <Concrete behavior or constraint.>
+
+## Acceptance Criteria
+
+- Given <state>, when <action>, then <observable result>.
+
+## Risks
+
+- <Risk, impact, mitigation.>
+
+## Implementation Tasks
+
+- <Task name>: <scope, output, verification.>
+
+## Verification
+
+- <Command or manual check.>
