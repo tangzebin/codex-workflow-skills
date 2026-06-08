@@ -11,6 +11,7 @@ Use this before publishing to GitHub.
 - [ ] Tests pass.
 - [ ] `scripts/validate_all.py` passes.
 - [ ] GitHub Actions validation is enabled.
+- [ ] `.codex-plugin/plugin.json` metadata is current.
 
 ## Skills
 
@@ -19,6 +20,7 @@ Use this before publishing to GitHub.
 - [ ] References are linked from `SKILL.md`.
 - [ ] Scripts use only necessary dependencies.
 - [ ] Assets are templates or files meant to be copied into output.
+- [ ] Forward-test fixtures still match trigger descriptions.
 
 ## Publishing
 

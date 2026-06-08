@@ -1,0 +1,34 @@
+{
+  "name": "codex-workflow-skills",
+  "version": "0.2.0",
+  "description": "Codex skills for stronger specs, execution quality, open-source packaging, and skill evaluation.",
+  "author": {
+    "name": "Codex Workflow Skills contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "agent-skills",
+    "ai-workflows",
+    "developer-tools"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Workflow Skills",
+    "shortDescription": "Reusable Codex workflows for serious AI coding.",
+    "longDescription": "A collection of Codex skills that help heavy users convert ideas into specs, execute coding tasks with verification, package repositories for open source, and evaluate custom skills before publishing.",
+    "developerName": "Codex Workflow Skills contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Workflow",
+      "Write",
+      "Review"
+    ],
+    "defaultPrompt": [
+      "Turn this idea into a Codex-ready spec.",
+      "Finish this coding task with verification.",
+      "Review this skill before I publish it."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

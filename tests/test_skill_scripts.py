@@ -202,5 +202,55 @@ class InstallLocalTests(unittest.TestCase):
             self.assertTrue((target / "execution-quality" / "SKILL.md").exists())
 
 
+class ResourceLinkTests(unittest.TestCase):
+    def test_check_resource_links_fails_for_missing_resource(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            skill = Path(tmp) / "missing-resource"
+            skill.mkdir()
+            (skill / "SKILL.md").write_text(
+                "---\n"
+                "name: missing-resource\n"
+                "description: Use when Codex needs a test skill with a missing linked resource for validation.\n"
+                "---\n\n"
+                "# Missing Resource\n\n"
+                "Read `references/missing.md` before continuing.\n",
+                encoding="utf-8",
+            )
+
+            result = run_script("scripts/check_resource_links.py", skill)
+
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("missing resource", result.stdout.lower())
+
+    def test_check_resource_links_passes_for_repository_skills(self):
+        for skill in (ROOT / "skills").iterdir():
+            if skill.is_dir():
+                result = run_script("scripts/check_resource_links.py", skill)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+class PluginManifestTests(unittest.TestCase):
+    def test_check_plugin_manifest_passes_for_repository(self):
+        result = run_script("scripts/check_plugin_manifest.py", ROOT)
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("plugin manifest passed", result.stdout.lower())
+
+    def test_check_plugin_manifest_rejects_invalid_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".codex-plugin").mkdir()
+            (root / ".codex-plugin" / "plugin.json").write_text(
+                json.dumps({"name": "Bad Plugin", "version": "1"}),
+                encoding="utf-8",
+            )
+
+            result = run_script("scripts/check_plugin_manifest.py", root)
+
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("must be kebab-case", result.stdout.lower())
+            self.assertIn("strict semver", result.stdout.lower())
+
+
 if __name__ == "__main__":
     unittest.main()

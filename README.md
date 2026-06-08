@@ -41,6 +41,10 @@ python scripts/install_local.py --target .agents/skills
 
 If Codex does not show a new or updated skill, restart Codex.
 
+## Plugin Manifest
+
+The repository also includes [.codex-plugin/plugin.json](.codex-plugin/plugin.json), so the same skills can be packaged as a Codex plugin. The manifest points Codex at `./skills/` and adds plugin-level display metadata for distribution workflows.
+
 ## Validate
 
 Run unit tests for bundled scripts:
@@ -74,6 +78,8 @@ docs/
   INSTALL.md
   RELEASE_CHECKLIST.md
   SKILL_DESIGN.md
+forward-tests/
+  *.md
 ```
 
 ## Design Principles
@@ -94,6 +100,10 @@ python scripts/validate_all.py
 ```
 
 New skills should include trigger examples, non-trigger boundaries, a workflow, resource navigation, and at least one validation path.
+
+## Forward Testing
+
+Use [forward-tests](forward-tests/) to evaluate whether these skills trigger correctly in fresh Codex threads. The fixtures include trigger, near-miss, and non-trigger prompts plus pass criteria.
 
 ## License
 

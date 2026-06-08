@@ -43,3 +43,13 @@ python scripts/install_local.py --dry-run
 Run the install command again. Existing skill folders at the target are replaced with the current repository versions.
 
 If Codex does not pick up changes automatically, restart Codex.
+
+## Plugin Packaging
+
+This repository includes `.codex-plugin/plugin.json` for Codex plugin packaging. The manifest uses:
+
+```json
+"skills": "./skills/"
+```
+
+Use the direct skill install flow while developing locally. Use the plugin manifest when distributing the collection as an installable Codex plugin or marketplace entry.
