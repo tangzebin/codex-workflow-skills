@@ -13,6 +13,15 @@ This repository ships four skills:
 
 Codex skills are directories containing `SKILL.md` plus optional `scripts/`, `references/`, and `assets/`. Codex uses the skill `description` for implicit matching and loads full instructions only after a skill is selected. See the official [Codex skills documentation](https://developers.openai.com/codex/skills) and the [agent skills specification](https://agentskills.io/specification).
 
+## Which Skill Should I Use?
+
+| Situation | Use |
+| --- | --- |
+| You have a rough idea but no implementation spec. | `idea-to-spec` |
+| You are asking Codex to change code and want evidence before completion. | `execution-quality` |
+| You want to publish a local repo on GitHub. | `oss-project-packager` |
+| You are creating, reviewing, or publishing a Codex skill. | `skill-forge-evaluator` |
+
 ## Install Locally
 
 Preview what will be installed:
@@ -65,7 +74,28 @@ Run repository skill validation:
 python scripts/validate_all.py
 ```
 
+Check forward-test fixtures:
+
+```bash
+python scripts/run_forward_tests.py
+```
+
+Check release readiness:
+
+```bash
+python scripts/check_release_ready.py
+```
+
 `validate_all.py` always runs this repo's local skill linter. If the official `quick_validate.py` from `skill-creator` is available and its dependencies are installed, it runs that too.
+
+## Examples
+
+Example outputs show what the skills are expected to produce:
+
+- [idea-to-spec sample spec](examples/idea-to-spec/sample-output.md)
+- [execution-quality final response](examples/execution-quality/final-response.md)
+- [oss-project-packager audit output](examples/oss-project-packager/audit-output.json)
+- [skill-forge-evaluator review output](examples/skill-forge-evaluator/review-output.md)
 
 ## Repository Layout
 
@@ -86,6 +116,8 @@ docs/
   SKILL_DESIGN.md
 forward-tests/
   *.md
+examples/
+  */
 ```
 
 ## Design Principles
@@ -110,6 +142,13 @@ New skills should include trigger examples, non-trigger boundaries, a workflow, 
 ## Forward Testing
 
 Use [forward-tests](forward-tests/) to evaluate whether these skills trigger correctly in fresh Codex threads. The fixtures include trigger, near-miss, and non-trigger prompts plus pass criteria.
+
+## Project Quality Signals
+
+- CI runs tests and validators on Ubuntu, Windows, and macOS.
+- Dependabot tracks GitHub Actions updates.
+- OpenSSF Scorecard runs weekly and uploads SARIF results.
+- `scripts/check_release_ready.py` checks core files, examples, forward tests, plugin metadata, and release docs.
 
 ## License
 

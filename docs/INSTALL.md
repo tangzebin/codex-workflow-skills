@@ -59,3 +59,13 @@ This repository includes `.codex-plugin/plugin.json` for Codex plugin packaging.
 ```
 
 Use the direct skill install flow while developing locally. Use the plugin manifest when distributing the collection as an installable Codex plugin or marketplace entry.
+
+## Validate Installation Artifacts
+
+Before publishing or packaging, run:
+
+```bash
+python scripts/validate_all.py
+python scripts/run_forward_tests.py
+python scripts/check_release_ready.py
+```

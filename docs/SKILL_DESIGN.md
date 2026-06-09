@@ -33,3 +33,11 @@ Skill content should avoid placeholders, vague instructions, and missing resourc
 ## Forward Testing
 
 Fixtures live in `forward-tests/`. They are not expected answers; they are user-style prompts and pass/fail criteria for fresh-thread evaluation.
+
+Run the static fixture check:
+
+```bash
+python scripts/run_forward_tests.py
+```
+
+Forward-test fixtures should be updated when a skill description changes meaningfully.

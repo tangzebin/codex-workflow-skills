@@ -6,7 +6,15 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,3 +29,9 @@ jobs:
 
       - name: Validate skills
         run: python scripts/validate_all.py
+
+      - name: Check forward-test fixtures
+        run: python scripts/run_forward_tests.py
+
+      - name: Check release readiness
+        run: python scripts/check_release_ready.py

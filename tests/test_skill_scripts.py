@@ -294,5 +294,84 @@ class PluginManifestTests(unittest.TestCase):
             self.assertIn("strict semver", result.stdout.lower())
 
 
+class ForwardTestRunnerTests(unittest.TestCase):
+    def test_run_forward_tests_reports_repository_fixtures(self):
+        result = run_script("scripts/run_forward_tests.py", "--json")
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["fixture_count"], 4)
+        self.assertEqual(report["issue_count"], 0)
+        self.assertIn("idea-to-spec", report["fixtures"])
+
+    def test_run_forward_tests_rejects_incomplete_fixture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture_dir = Path(tmp)
+            (fixture_dir / "bad.md").write_text(
+                "# Bad\n\n## Trigger Prompts\n\n1. Do something.\n",
+                encoding="utf-8",
+            )
+
+            result = run_script("scripts/run_forward_tests.py", "--json", "--fixture-dir", fixture_dir)
+
+            self.assertNotEqual(result.returncode, 0)
+            report = json.loads(result.stdout)
+            self.assertIn("bad", report["fixtures"])
+            self.assertGreater(report["issue_count"], 0)
+
+
+class ReleaseReadyTests(unittest.TestCase):
+    def test_check_release_ready_passes_for_repository(self):
+        result = run_script("scripts/check_release_ready.py", "--json")
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertTrue(report["release_ready"])
+
+    def test_check_release_ready_fails_when_required_files_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "README.md").write_text("# Demo\n", encoding="utf-8")
+
+            result = run_script("scripts/check_release_ready.py", "--json", "--root", root)
+
+            self.assertNotEqual(result.returncode, 0)
+            report = json.loads(result.stdout)
+            self.assertFalse(report["release_ready"])
+            self.assertGreater(report["issue_count"], 0)
+
+
+class ProjectConfigTests(unittest.TestCase):
+    def test_validate_workflow_uses_three_operating_systems(self):
+        workflow = (ROOT / ".github" / "workflows" / "validate.yml").read_text(
+            encoding="utf-8"
+        )
+
+        self.assertIn("ubuntu-latest", workflow)
+        self.assertIn("windows-latest", workflow)
+        self.assertIn("macos-latest", workflow)
+
+    def test_dependabot_tracks_github_actions(self):
+        config = (ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8")
+
+        self.assertIn('package-ecosystem: "github-actions"', config)
+        self.assertIn('directory: "/"', config)
+        self.assertIn('interval: "weekly"', config)
+
+    def test_scorecard_workflow_uses_current_action_and_permissions(self):
+        workflow = (ROOT / ".github" / "workflows" / "scorecard.yml").read_text(
+            encoding="utf-8"
+        )
+
+        self.assertIn("ossf/scorecard-action@v2.4.3", workflow)
+        self.assertIn("security-events: write", workflow)
+        self.assertIn("id-token: write", workflow)
+
+    def test_code_of_conduct_exists(self):
+        text = (ROOT / "CODE_OF_CONDUCT.md").read_text(encoding="utf-8")
+
+        self.assertIn("Contributor Covenant", text)
+
+
 if __name__ == "__main__":
     unittest.main()

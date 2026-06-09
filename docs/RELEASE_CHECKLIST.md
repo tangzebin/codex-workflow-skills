@@ -10,8 +10,12 @@ Use this before publishing to GitHub.
 - [ ] Ignored/generated files such as `__pycache__/` are removed before creating archives.
 - [ ] Tests pass.
 - [ ] `scripts/validate_all.py` passes.
+- [ ] `scripts/run_forward_tests.py` passes.
+- [ ] `scripts/check_release_ready.py` passes.
 - [ ] GitHub Actions validation is enabled.
 - [ ] `.codex-plugin/plugin.json` metadata is current.
+- [ ] Dependabot is configured for GitHub Actions.
+- [ ] OpenSSF Scorecard workflow is enabled.
 
 ## Skills
 
@@ -29,3 +33,4 @@ Use this before publishing to GitHub.
 - [ ] Add topics such as `codex`, `agent-skills`, `ai-workflows`, `developer-tools`.
 - [ ] Create an initial release tag after validation.
 - [ ] Include install and validation commands in release notes.
+- [ ] Include links to `examples/` and `forward-tests/` in release notes.
