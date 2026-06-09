@@ -2,15 +2,13 @@
 
 [中文说明](README.zh-CN.md)
 
-[![Validate](https://github.com/OWNER/REPO/actions/workflows/validate.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/validate.yml)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/OWNER/REPO/badge)](https://securityscorecards.dev/viewer/?uri=github.com/OWNER/REPO)
+[![Validate](https://github.com/tangzebin/codex-workflow-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/tangzebin/codex-workflow-skills/actions/workflows/validate.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tangzebin/codex-workflow-skills/badge)](https://securityscorecards.dev/viewer/?uri=github.com/tangzebin/codex-workflow-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/OWNER/REPO?display_name=tag)](https://github.com/OWNER/REPO/releases)
+[![Release](https://img.shields.io/github/v/release/tangzebin/codex-workflow-skills?display_name=tag)](https://github.com/tangzebin/codex-workflow-skills/releases)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](.github/workflows/validate.yml)
 
 Reusable Codex skills for heavy AI coding users who care about specs, execution discipline, open-source release quality, and skill evaluation.
-
-Replace `OWNER/REPO` in badges after publishing the repository to GitHub.
 
 This repository ships four skills:
 

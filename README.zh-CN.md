@@ -130,16 +130,11 @@ python scripts/package_plugin.py
 - `scripts/check_release_ready.py` 检查核心文件、示例、forward tests、plugin metadata 和发布文档。
 - `scripts/package_plugin.py` 生成 plugin zip 和 SHA256 校验文件。
 
-## 推送到 GitHub
+## GitHub 仓库
 
-如果你已经创建了 GitHub 仓库：
+项目仓库：
 
-```bash
-git remote add origin https://github.com/<owner>/<repo>.git
-git push -u origin main
-```
-
-推送后，把英文 README 里的 `OWNER/REPO` badge 占位符替换成真实仓库路径。
+<https://github.com/tangzebin/codex-workflow-skills>
 
 ## License
 
