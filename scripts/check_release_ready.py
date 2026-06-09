@@ -14,6 +14,7 @@ SEMVER_RE = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")
 
 REQUIRED_FILES = [
     "README.md",
+    "README.zh-CN.md",
     "LICENSE",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
@@ -84,6 +85,12 @@ def check_readme(root: Path, issues: list[str]) -> None:
     for phrase in ("Install Locally", "Validate", "Examples", "Which Skill"):
         if phrase not in text:
             issues.append(f"README.md missing section or phrase: {phrase}")
+    zh_readme = root / "README.zh-CN.md"
+    if zh_readme.exists():
+        zh_text = zh_readme.read_text(encoding="utf-8", errors="replace")
+        for phrase in ("本地安装", "验证", "示例输出", "质量保障"):
+            if phrase not in zh_text:
+                issues.append(f"README.zh-CN.md missing section or phrase: {phrase}")
 
 
 def check_registry(root: Path, issues: list[str]) -> None:

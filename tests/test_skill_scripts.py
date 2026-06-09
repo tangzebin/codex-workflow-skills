@@ -455,6 +455,7 @@ class PackagePluginTests(unittest.TestCase):
             with zipfile.ZipFile(zip_path) as archive:
                 names = set(archive.namelist())
             self.assertIn(".codex-plugin/plugin.json", names)
+            self.assertIn("README.zh-CN.md", names)
             self.assertIn("skills/idea-to-spec/SKILL.md", names)
 
 

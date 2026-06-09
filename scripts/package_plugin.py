@@ -16,6 +16,7 @@ INCLUDE_PATHS = [
     ".codex-plugin",
     "skills",
     "README.md",
+    "README.zh-CN.md",
     "LICENSE",
     "CHANGELOG.md",
     "registry.json",

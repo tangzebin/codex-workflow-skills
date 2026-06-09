@@ -5,6 +5,7 @@ Use this before publishing to GitHub.
 ## Repository
 
 - [ ] `README.md` explains purpose, skills, install, validation, and license.
+- [ ] `README.zh-CN.md` explains purpose, install, validation, examples, and quality signals for Chinese readers.
 - [ ] `LICENSE` exists and matches README.
 - [ ] `.gitignore` excludes generated files only.
 - [ ] Ignored/generated files such as `__pycache__/` are removed before creating archives.
