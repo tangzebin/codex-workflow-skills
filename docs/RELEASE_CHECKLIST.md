@@ -12,8 +12,10 @@ Use this before publishing to GitHub.
 - [ ] `scripts/validate_all.py` passes.
 - [ ] `scripts/run_forward_tests.py` passes.
 - [ ] `scripts/check_release_ready.py` passes.
+- [ ] `scripts/package_plugin.py` creates a zip and `.sha256`.
 - [ ] GitHub Actions validation is enabled.
 - [ ] `.codex-plugin/plugin.json` metadata is current.
+- [ ] `registry.json` matches the shipped skills.
 - [ ] Dependabot is configured for GitHub Actions.
 - [ ] OpenSSF Scorecard workflow is enabled.
 
@@ -34,3 +36,4 @@ Use this before publishing to GitHub.
 - [ ] Create an initial release tag after validation.
 - [ ] Include install and validation commands in release notes.
 - [ ] Include links to `examples/` and `forward-tests/` in release notes.
+- [ ] Upload the plugin zip and `.sha256` checksum.

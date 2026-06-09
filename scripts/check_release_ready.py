@@ -24,12 +24,16 @@ REQUIRED_FILES = [
     ".github/workflows/validate.yml",
     ".github/workflows/scorecard.yml",
     ".github/dependabot.yml",
+    ".github/release.yml",
     ".github/ISSUE_TEMPLATE/bug_report.md",
     ".github/ISSUE_TEMPLATE/skill_request.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
     "docs/INSTALL.md",
     "docs/RELEASE_CHECKLIST.md",
     "docs/SKILL_DESIGN.md",
+    "registry.json",
+    "scripts/package_plugin.py",
+    "scripts/run_forward_tests.py",
 ]
 
 REQUIRED_EXAMPLES = [
@@ -82,6 +86,21 @@ def check_readme(root: Path, issues: list[str]) -> None:
             issues.append(f"README.md missing section or phrase: {phrase}")
 
 
+def check_registry(root: Path, issues: list[str]) -> None:
+    registry = read_json(root / "registry.json")
+    skills = registry.get("skills")
+    if not isinstance(skills, list) or not skills:
+        issues.append("registry.json must list skills")
+        return
+    for skill in skills:
+        if not isinstance(skill, dict):
+            issues.append("registry.json skills must be objects")
+            continue
+        for key in ("name", "summary", "path", "trigger_examples", "validation"):
+            if key not in skill:
+                issues.append(f"registry skill entry missing key: {key}")
+
+
 def build_report(root: Path) -> dict:
     issues = []
     for path in missing_paths(root, REQUIRED_FILES):
@@ -93,6 +112,7 @@ def build_report(root: Path) -> dict:
 
     check_plugin_version(root, issues)
     check_readme(root, issues)
+    check_registry(root, issues)
 
     return {
         "root": str(root),

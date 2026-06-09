@@ -1,6 +1,14 @@
 # Codex Workflow Skills
 
+[![Validate](https://github.com/OWNER/REPO/actions/workflows/validate.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/validate.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/OWNER/REPO/badge)](https://securityscorecards.dev/viewer/?uri=github.com/OWNER/REPO)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/OWNER/REPO?display_name=tag)](https://github.com/OWNER/REPO/releases)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](.github/workflows/validate.yml)
+
 Reusable Codex skills for heavy AI coding users who care about specs, execution discipline, open-source release quality, and skill evaluation.
+
+Replace `OWNER/REPO` in badges after publishing the repository to GitHub.
 
 This repository ships four skills:
 
@@ -86,6 +94,12 @@ Check release readiness:
 python scripts/check_release_ready.py
 ```
 
+Package the plugin for release:
+
+```bash
+python scripts/package_plugin.py
+```
+
 `validate_all.py` always runs this repo's local skill linter. If the official `quick_validate.py` from `skill-creator` is available and its dependencies are installed, it runs that too.
 
 ## Examples
@@ -96,6 +110,10 @@ Example outputs show what the skills are expected to produce:
 - [execution-quality final response](examples/execution-quality/final-response.md)
 - [oss-project-packager audit output](examples/oss-project-packager/audit-output.json)
 - [skill-forge-evaluator review output](examples/skill-forge-evaluator/review-output.md)
+
+## Registry
+
+[registry.json](registry.json) provides a machine-readable list of skills, trigger examples, script entrypoints, and validation commands for tooling.
 
 ## Repository Layout
 

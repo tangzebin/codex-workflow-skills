@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 
@@ -243,6 +244,83 @@ class InstallLocalTests(unittest.TestCase):
             self.assertIn("idea-to-spec", report["installed"])
             self.assertNotIn("idea-to-spec", report["overwritten"])
 
+    def test_install_local_list_reports_target_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "skills"
+            (target / "idea-to-spec").mkdir(parents=True)
+            (target / "idea-to-spec" / "SKILL.md").write_text(
+                "---\nname: idea-to-spec\ndescription: local\n---\n",
+                encoding="utf-8",
+            )
+
+            result = run_script("scripts/install_local.py", "--target", target, "--list")
+
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            report = json.loads(result.stdout)
+            self.assertIn("idea-to-spec", report["installed"])
+            self.assertIn("execution-quality", report["available"])
+
+    def test_install_local_backup_and_restore(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "skills"
+            backup_root = Path(tmp) / "backups"
+            existing = target / "idea-to-spec"
+            existing.mkdir(parents=True)
+            marker = existing / "SKILL.md"
+            marker.write_text("custom local edit\n", encoding="utf-8")
+
+            backup = run_script(
+                "scripts/install_local.py",
+                "--target",
+                target,
+                "--backup",
+                "--backup-dir",
+                backup_root,
+            )
+
+            self.assertEqual(backup.returncode, 0, backup.stdout + backup.stderr)
+            backup_report = json.loads(backup.stdout)
+            self.assertIn("idea-to-spec", backup_report["backed_up"])
+            backup_path = Path(backup_report["backup_path"])
+            self.assertTrue((backup_path / "idea-to-spec" / "SKILL.md").exists())
+
+            marker.write_text("changed after backup\n", encoding="utf-8")
+            restore = run_script(
+                "scripts/install_local.py",
+                "--target",
+                target,
+                "--restore",
+                backup_path,
+            )
+
+            self.assertEqual(restore.returncode, 0, restore.stdout + restore.stderr)
+            restore_report = json.loads(restore.stdout)
+            self.assertIn("idea-to-spec", restore_report["restored"])
+            self.assertEqual(marker.read_text(encoding="utf-8"), "custom local edit\n")
+
+    def test_install_local_uninstall_requires_force(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "skills"
+            existing = target / "idea-to-spec"
+            existing.mkdir(parents=True)
+            (existing / "SKILL.md").write_text("local\n", encoding="utf-8")
+
+            dry = run_script("scripts/install_local.py", "--target", target, "--uninstall")
+            self.assertEqual(dry.returncode, 0, dry.stdout + dry.stderr)
+            self.assertTrue(existing.exists())
+            self.assertIn("idea-to-spec", json.loads(dry.stdout)["would_uninstall"])
+
+            forced = run_script(
+                "scripts/install_local.py",
+                "--target",
+                target,
+                "--uninstall",
+                "--force",
+            )
+            self.assertEqual(forced.returncode, 0, forced.stdout + forced.stderr)
+            self.assertFalse(existing.exists())
+            self.assertIn("idea-to-spec", json.loads(forced.stdout)["uninstalled"])
+
 
 class ResourceLinkTests(unittest.TestCase):
     def test_check_resource_links_fails_for_missing_resource(self):
@@ -341,6 +419,45 @@ class ReleaseReadyTests(unittest.TestCase):
             self.assertGreater(report["issue_count"], 0)
 
 
+class RegistryTests(unittest.TestCase):
+    def test_registry_lists_all_skills(self):
+        registry = json.loads((ROOT / "registry.json").read_text(encoding="utf-8"))
+
+        names = {skill["name"] for skill in registry["skills"]}
+        self.assertEqual(
+            names,
+            {
+                "idea-to-spec",
+                "execution-quality",
+                "oss-project-packager",
+                "skill-forge-evaluator",
+            },
+        )
+        for skill in registry["skills"]:
+            self.assertIn("validation", skill)
+            self.assertIn("trigger_examples", skill)
+
+
+class PackagePluginTests(unittest.TestCase):
+    def test_package_plugin_creates_zip_and_checksum(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp) / "dist"
+
+            result = run_script("scripts/package_plugin.py", "--dist-dir", dist)
+
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            report = json.loads(result.stdout)
+            zip_path = Path(report["zip_path"])
+            checksum_path = Path(report["checksum_path"])
+            self.assertTrue(zip_path.exists())
+            self.assertTrue(checksum_path.exists())
+            self.assertEqual(len(report["sha256"]), 64)
+            with zipfile.ZipFile(zip_path) as archive:
+                names = set(archive.namelist())
+            self.assertIn(".codex-plugin/plugin.json", names)
+            self.assertIn("skills/idea-to-spec/SKILL.md", names)
+
+
 class ProjectConfigTests(unittest.TestCase):
     def test_validate_workflow_uses_three_operating_systems(self):
         workflow = (ROOT / ".github" / "workflows" / "validate.yml").read_text(
@@ -371,6 +488,12 @@ class ProjectConfigTests(unittest.TestCase):
         text = (ROOT / "CODE_OF_CONDUCT.md").read_text(encoding="utf-8")
 
         self.assertIn("Contributor Covenant", text)
+
+    def test_release_notes_config_exists(self):
+        text = (ROOT / ".github" / "release.yml").read_text(encoding="utf-8")
+
+        self.assertIn("changelog:", text)
+        self.assertIn("categories:", text)
 
 
 if __name__ == "__main__":

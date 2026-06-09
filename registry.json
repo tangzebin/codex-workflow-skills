@@ -1,0 +1,70 @@
+{
+  "name": "codex-workflow-skills",
+  "version": "0.2.0",
+  "skills": [
+    {
+      "name": "idea-to-spec",
+      "summary": "Turn rough ideas into implementation-ready specs with measurable acceptance criteria.",
+      "path": "skills/idea-to-spec/SKILL.md",
+      "trigger_examples": [
+        "Turn this rough idea into an implementation-ready spec.",
+        "Write requirements and acceptance criteria before coding.",
+        "Break this vague request into Codex tasks."
+      ],
+      "script_entrypoints": [
+        "skills/idea-to-spec/scripts/spec_lint.py"
+      ],
+      "validation": [
+        "python skills/idea-to-spec/scripts/spec_lint.py skills/idea-to-spec/assets/spec.md.template"
+      ]
+    },
+    {
+      "name": "execution-quality",
+      "summary": "Guide Codex through repo inspection, scoped implementation, verification, and evidence-based final answers.",
+      "path": "skills/execution-quality/SKILL.md",
+      "trigger_examples": [
+        "Finish this coding task and prove it works.",
+        "Do not stop halfway; run verification before final response.",
+        "Make Codex more reliable on this implementation."
+      ],
+      "script_entrypoints": [
+        "skills/execution-quality/scripts/detect_project.py"
+      ],
+      "validation": [
+        "python skills/execution-quality/scripts/detect_project.py ."
+      ]
+    },
+    {
+      "name": "oss-project-packager",
+      "summary": "Prepare local repositories for polished GitHub open-source publication.",
+      "path": "skills/oss-project-packager/SKILL.md",
+      "trigger_examples": [
+        "Prepare this repo for open source.",
+        "Package this project for GitHub release.",
+        "Audit this project and make it look professional."
+      ],
+      "script_entrypoints": [
+        "skills/oss-project-packager/scripts/audit_repo.py"
+      ],
+      "validation": [
+        "python skills/oss-project-packager/scripts/audit_repo.py ."
+      ]
+    },
+    {
+      "name": "skill-forge-evaluator",
+      "summary": "Review Codex skills for trigger quality, resource fit, validation, and forward-test design.",
+      "path": "skills/skill-forge-evaluator/SKILL.md",
+      "trigger_examples": [
+        "Review this Codex skill and tell me whether it will trigger correctly.",
+        "Evaluate SKILL.md for workflow gaps and resource fit.",
+        "Generate trigger and non-trigger prompts for this skill."
+      ],
+      "script_entrypoints": [
+        "skills/skill-forge-evaluator/scripts/lint_skill_structure.py"
+      ],
+      "validation": [
+        "python scripts/validate_all.py"
+      ]
+    }
+  ]
+}

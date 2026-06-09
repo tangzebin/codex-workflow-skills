@@ -40,6 +40,42 @@ Preview without copying:
 python scripts/install_local.py --dry-run
 ```
 
+## List Installed Skills
+
+```bash
+python scripts/install_local.py --list
+```
+
+The output shows repository skills available to install and matching skills already present in the target directory.
+
+## Backup and Restore
+
+Back up installed skills before experimenting:
+
+```bash
+python scripts/install_local.py --backup
+```
+
+Restore from a backup path:
+
+```bash
+python scripts/install_local.py --restore <backup-path>
+```
+
+## Uninstall
+
+Preview uninstalling skills managed by this repository:
+
+```bash
+python scripts/install_local.py --uninstall
+```
+
+Actually remove them:
+
+```bash
+python scripts/install_local.py --uninstall --force
+```
+
 ## Update
 
 Run the install command again. Existing skill folders at the target are skipped unless `--force` is used:
@@ -68,4 +104,5 @@ Before publishing or packaging, run:
 python scripts/validate_all.py
 python scripts/run_forward_tests.py
 python scripts/check_release_ready.py
+python scripts/package_plugin.py
 ```
