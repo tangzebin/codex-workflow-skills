@@ -201,6 +201,48 @@ class InstallLocalTests(unittest.TestCase):
             self.assertTrue((target / "idea-to-spec" / "SKILL.md").exists())
             self.assertTrue((target / "execution-quality" / "SKILL.md").exists())
 
+    def test_install_local_skips_existing_skill_by_default(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "skills"
+            existing = target / "idea-to-spec"
+            existing.mkdir(parents=True)
+            marker = existing / "SKILL.md"
+            marker.write_text("custom local edit\n", encoding="utf-8")
+
+            result = run_script("scripts/install_local.py", "--target", target)
+
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            report = json.loads(result.stdout)
+            self.assertIn("idea-to-spec", report["skipped"])
+            self.assertEqual(marker.read_text(encoding="utf-8"), "custom local edit\n")
+            self.assertTrue((target / "execution-quality" / "SKILL.md").exists())
+
+    def test_install_local_force_overwrites_existing_skill(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "skills"
+            existing = target / "idea-to-spec"
+            existing.mkdir(parents=True)
+            marker = existing / "SKILL.md"
+            marker.write_text("custom local edit\n", encoding="utf-8")
+
+            result = run_script("scripts/install_local.py", "--target", target, "--force")
+
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            report = json.loads(result.stdout)
+            self.assertIn("idea-to-spec", report["overwritten"])
+            self.assertIn("name: idea-to-spec", marker.read_text(encoding="utf-8"))
+
+    def test_install_local_force_reports_new_skills_as_installed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "skills"
+
+            result = run_script("scripts/install_local.py", "--target", target, "--force")
+
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            report = json.loads(result.stdout)
+            self.assertIn("idea-to-spec", report["installed"])
+            self.assertNotIn("idea-to-spec", report["overwritten"])
+
 
 class ResourceLinkTests(unittest.TestCase):
     def test_check_resource_links_fails_for_missing_resource(self):

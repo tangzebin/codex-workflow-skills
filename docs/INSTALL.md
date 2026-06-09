@@ -8,6 +8,8 @@ Install all skills into the Codex user skill directory:
 python scripts/install_local.py
 ```
 
+Existing skill folders are skipped by default. The JSON output reports `installed`, `skipped`, and `overwritten` lists.
+
 The default target is:
 
 ```text
@@ -40,7 +42,11 @@ python scripts/install_local.py --dry-run
 
 ## Update
 
-Run the install command again. Existing skill folders at the target are replaced with the current repository versions.
+Run the install command again. Existing skill folders at the target are skipped unless `--force` is used:
+
+```bash
+python scripts/install_local.py --force
+```
 
 If Codex does not pick up changes automatically, restart Codex.
 

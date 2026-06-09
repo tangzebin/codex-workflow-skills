@@ -27,6 +27,12 @@ Install to the user skill directory:
 python scripts/install_local.py
 ```
 
+Existing skill folders are skipped by default so local edits are not overwritten. To replace installed copies with this repository version, pass `--force`:
+
+```bash
+python scripts/install_local.py --force
+```
+
 By default this copies skills into:
 
 ```text
